@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#153f33">
+  <meta name="color-scheme" content="light">
+  <title>Купи рядом — Mladá Boleslav</title>
+  <link rel="stylesheet" href="static/style.css">
+  <script src="static/offline-api.js"></script>
+  <script defer src="static/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#searchInput" data-i18n="skip">Перейти к поиску</a>
+  <header class="masthead">
+    <div class="shell header-layout">
+      <a class="brand" href="/" aria-label="Купи рядом">
+        <svg class="brand-mark" width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="38" height="38" rx="13" fill="#204b3a"/>
+          <path d="M10 15.5h20l-1.6 14H11.6l-1.6-14Z" stroke="#f7fcda" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M15.5 16v-3a4.5 4.5 0 0 1 9 0v3" stroke="#f7fcda" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M16 21.5h8" stroke="#d3e975" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name" data-i18n="brand">Купи рядом</span>
+      </a>
+      <div class="language-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="ru" aria-pressed="true" lang="ru">RU</button>
+        <button type="button" data-lang="uk" aria-pressed="false" lang="uk">UA</button>
+        <button type="button" data-lang="cs" aria-pressed="false" lang="cs">CZ</button>
+      </div>
+    </div>
+  </header>
+  <main class="shell" id="main">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-inner">
+        <div class="location">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="9" r="2.4" stroke="currentColor" stroke-width="1.8"/></svg>
+          <span>Mladá Boleslav</span>
+          <span class="location-divider"></span>
+          <span data-i18n="pilot">Локальный пилот</span>
+        </div>
+        <p class="eyebrow" data-i18n="heroEyebrow">Поиск продуктов и магазинов</p>
+        <h1 id="heroTitle" data-i18n="heroTitle">Что ищем сегодня?</h1>
+        <p class="hero-subtitle" data-i18n="heroText">На русском, украинском или чешском. Сравните найденные предложения и уточните наличие.</p>
+        <form id="searchForm" role="search" novalidate>
+          <label class="sr-only" for="searchInput" data-i18n="inputLabel">Название товара</label>
+          <div class="search-field">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <input id="searchInput" name="q" type="search" enterkeyhint="search" maxlength="120" placeholder="Например, сахар" autocomplete="off">
+            <button type="submit" class="search-button"><span data-i18n="search">Найти</span><span class="search-arrow" aria-hidden="true">→</span></button>
+          </div>
+        </form>
+        <div class="quick-search" aria-label="Примеры" id="quickSearch"></div>
+      </div>
+      <svg class="hero-art" viewBox="0 0 210 210" fill="none" aria-hidden="true">
+        <circle cx="135" cy="106" r="94" stroke="#d5ef87" stroke-opacity=".13"/>
+        <circle cx="135" cy="106" r="74" stroke="#d5ef87" stroke-opacity=".15"/>
+        <circle cx="135" cy="106" r="54" stroke="#d5ef87" stroke-opacity=".13"/>
+        <path d="M92 80h88l-9 70h-71l-8-70Z" fill="#d2e87b" fill-opacity=".09" stroke="#d5ef87" stroke-opacity=".45" stroke-width="1.3"/>
+        <path d="m115 80 20-40 20 40M114 100v30m20-30v30m20-30v30" stroke="#d5ef87" stroke-opacity=".45" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M174 51v18m-9-9h18M81 136v12m-6-6h12" stroke="#ddf3a5" stroke-opacity=".65" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </section>
+    <aside class="notice" role="note">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 10.8v5.1M12 7.6v.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <div><strong data-i18n="noticeTitle">Наличие не проверяется в реальном времени</strong><p data-i18n="noticeText">Мы показываем датированные сведения и официальные ссылки. Перед поездкой уточните остаток в магазине.</p></div>
+    </aside>
+    <div id="statusMessage" class="status-message" role="status" aria-live="polite"></div>
+    <section class="results" aria-labelledby="resultsTitle" id="results" hidden>
+      <div class="section-title">
+        <div><p class="eyebrow section-eyebrow" data-i18n="resultsEyebrow">Результаты поиска</p><h2 id="resultsTitle" tabindex="-1"></h2></div>
+        <span id="resultsCount" class="count"></span>
+      </div>
+      <p class="results-summary" id="resultsSummary"></p>
+      <div id="localResults" class="result-sections"></div>
+      <div id="nonlocalResults" class="result-sections"></div>
+    </section>
+    <section class="directory" id="directory" aria-labelledby="directoryTitle">
+      <div class="section-title">
+        <div><p class="eyebrow section-eyebrow" id="directoryEyebrow" data-i18n="directoryEyebrow">Справочник</p><h2 id="directoryTitle" data-i18n="directoryTitle">Магазины поблизости</h2></div>
+        <span class="count" id="directoryCount"></span>
+      </div>
+      <p class="section-intro" id="directoryIntro" data-i18n="directoryIntro">Официальные страницы филиалов. Не подтверждают, что конкретный товар есть в продаже.</p>
+      <div id="directoryList" class="directory-grid"></div>
+      <button id="directoryToggle" class="directory-toggle" type="button" aria-expanded="false" hidden></button>
+    </section>
+    <details class="official-sources" id="officialSources" hidden>
+      <summary data-i18n="sourcesTitle">Официальные каталоги и листовки</summary>
+      <p class="section-intro" data-i18n="sourcesIntro">Откройте сайт продавца. Это ссылки, не подтверждение цены или наличия в филиале.</p>
+      <div id="sourceList" class="source-grid"></div>
+    </details>
+    <section class="trust-panel" aria-label="Как читать результаты">
+      <div class="trust-heading"><span class="trust-icon" aria-hidden="true">✓</span><div><h2 data-i18n="trustTitle">Проверяйте источник</h2><p data-i18n="trustText">У каждой записи — статус и, когда известна, дата проверки.</p></div></div>
+      <div class="legend">
+        <div><span class="status-pill status-indicative_branch" data-i18n="indicative_branch">Ориентировочно</span><span data-i18n="legendIndicative">Данные магазина, не гарантия остатка</span></div>
+        <div><span class="status-pill status-ask_store" data-i18n="ask_store">По запросу</span><span data-i18n="legendAsk">Нужно уточнить в магазине</span></div>
+        <div><span class="status-pill status-unknown" data-i18n="unknown">Неизвестно</span><span data-i18n="legendUnknown">Актуальных сведений нет</span></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer shell">
+    <span><strong data-i18n="brand">Купи рядом</strong> · Mladá Boleslav</span>
+    <span data-i18n="footer">Прототип · Без рекламы · Без геолокации</span>
+  </footer>
+  <noscript><p class="shell no-js">Для поиска необходим JavaScript / Pro vyhledávání povolte JavaScript / Для пошуку потрібен JavaScript.</p></noscript>
+</body>
+</html>
