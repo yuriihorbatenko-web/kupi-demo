@@ -209,3 +209,7 @@ main { flex: 1; }
 .kupi-box{background:#fff;border-radius:20px;padding:20px;max-width:440px;width:100%;max-height:85vh;overflow:auto;font-size:17px}
 .kupi-box h3{margin:0 0 12px;font-size:21px}.kupi-news{border-top:1px solid var(--line);padding:10px 0}.kupi-good{color:#0b6b2e;font-weight:700}
 .kupi-news a{font-size:20px;display:inline-block;min-height:32px}
+
+.allstores{margin:26px 0}.as-filters{display:grid;gap:10px;margin:12px 0}
+.as-filters input,.as-filters select{font-size:17px;padding:12px;border:1px solid var(--line);border-radius:14px;min-height:48px;background:#fff;width:100%}
+.as-info{font-weight:700;margin:8px 0;color:var(--muted)}.as-dist{display:inline-block;font-weight:800;color:var(--forest);margin-bottom:2px}

@@ -470,4 +470,5 @@ async function start() {
     if (!hasSearched) { renderDirectory(directory); setMessage(""); }
   } catch (_) { if (!hasSearched) setMessage("directoryEmpty",true); }
 }
+window.kupiUI={makeStore};
 document.addEventListener("DOMContentLoaded",start);
