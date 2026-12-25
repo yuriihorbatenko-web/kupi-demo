@@ -2,9 +2,9 @@
 // Все магазины Чехии (справочник из OpenStreetMap): город, сеть, ближайшие по GPS (по кнопке).
 (function(){
 const T={
-ru:{t:"Все магазины Чехии",intro:"Ради нужного товара можно поехать и далеко. Выберите город или нажмите «Ближайшие». Это справочник точек, не наличие товара.",city:"Город",cityPh:"Например, Liberec",chain:"Сеть",all:"Все сети",near:"📍 Ближайшие ко мне",more:n=>"Показать ещё (осталось "+n+")",found:n=>"Найдено: "+n,none:"Ничего не найдено. Выберите город из подсказок.",km:"км",gps:"Определяю, где вы…",gpsErr:"Не удалось определить место. Выберите город.",src:"Данные карт: © OpenStreetMap, список может быть неполным."},
-uk:{t:"Усі магазини Чехії",intro:"Заради потрібного товару можна поїхати й далеко. Оберіть місто або натисніть «Найближчі». Це довідник точок, не наявність товару.",city:"Місто",cityPh:"Наприклад, Liberec",chain:"Мережа",all:"Усі мережі",near:"📍 Найближчі до мене",more:n=>"Показати ще (залишилось "+n+")",found:n=>"Знайдено: "+n,none:"Нічого не знайдено. Оберіть місто з підказок.",km:"км",gps:"Визначаю, де ви…",gpsErr:"Не вдалося визначити місце. Оберіть місто.",src:"Дані карт: © OpenStreetMap, список може бути неповним."},
-cs:{t:"Všechny obchody v ČR",intro:"Za potřebným zbožím se dá jet i daleko. Vyberte město nebo klepněte na „Nejbližší“. Jde o seznam prodejen, ne o dostupnost zboží.",city:"Město",cityPh:"Např. Liberec",chain:"Řetězec",all:"Všechny řetězce",near:"📍 Nejbližší ke mně",more:n=>"Zobrazit další (zbývá "+n+")",found:n=>"Nalezeno: "+n,none:"Nic nenalezeno. Vyberte město z nabídky.",km:"km",gps:"Zjišťuji polohu…",gpsErr:"Polohu se nepodařilo zjistit. Vyberte město.",src:"Mapová data: © OpenStreetMap, seznam může být neúplný."}};
+ru:{t:"Каталог магазинов Чехии",intro:"Ради нужного товара можно поехать и далеко. Выберите город или нажмите «Ближайшие». Это справочник точек, не наличие товара.",city:"Город",cityPh:"Например, Liberec",chain:"Сеть",all:"Все сети",near:"📍 Ближайшие ко мне",more:n=>"Показать ещё (осталось "+n+")",found:n=>"Найдено: "+n,none:"Ничего не найдено. Выберите город из подсказок.",km:"км",gps:"Определяю, где вы…",gpsErr:"Не удалось определить место. Выберите город.",src:"Справочник неполный. Источник карточки указан ниже. Данные карт: ",osm:"Источник: OpenStreetMap",official:"Источник: официальный каталог",mixed:"Официальный каталог, координаты: OpenStreetMap",unknown:"Источник не указан"},
+uk:{t:"Каталог магазинів Чехії",intro:"Заради потрібного товару можна поїхати й далеко. Оберіть місто або натисніть «Найближчі». Це довідник точок, не наявність товару.",city:"Місто",cityPh:"Наприклад, Liberec",chain:"Мережа",all:"Усі мережі",near:"📍 Найближчі до мене",more:n=>"Показати ще (залишилось "+n+")",found:n=>"Знайдено: "+n,none:"Нічого не знайдено. Оберіть місто з підказок.",km:"км",gps:"Визначаю, де ви…",gpsErr:"Не вдалося визначити місце. Оберіть місто.",src:"Довідник неповний. Джерело картки зазначено нижче. Дані карт: ",osm:"Джерело: OpenStreetMap",official:"Джерело: офіційний каталог",mixed:"Офіційний каталог, координати: OpenStreetMap",unknown:"Джерело не зазначено"},
+cs:{t:"Katalog obchodů v ČR",intro:"Za potřebným zbožím se dá jet i daleko. Vyberte město nebo klepněte na „Nejbližší“. Jde o seznam prodejen, ne o dostupnost zboží.",city:"Město",cityPh:"Např. Liberec",chain:"Řetězec",all:"Všechny řetězce",near:"📍 Nejbližší ke mně",more:n=>"Zobrazit další (zbývá "+n+")",found:n=>"Nalezeno: "+n,none:"Nic nenalezeno. Vyberte město z nabídky.",km:"km",gps:"Zjišťuji polohu…",gpsErr:"Polohu se nepodařilo zjistit. Vyberte město.",src:"Katalog není úplný. Zdroj je uveden u každé karty. Mapová data: ",osm:"Zdroj: OpenStreetMap",official:"Zdroj: oficiální katalog",mixed:"Oficiální katalog, souřadnice: OpenStreetMap",unknown:"Zdroj neuveden"}};
 const L=()=>T[document.documentElement.lang]||T.ru;
 const $=id=>document.getElementById(id);
 const fold=s=>(s||"").normalize("NFD").replace(/\p{Diacritic}/gu,"").toLowerCase();
@@ -14,7 +14,7 @@ const hav=(a,b,c,d)=>{const r=Math.PI/180,x=(c-a)*r,y=(d-b)*r*Math.cos((a+c)/2*r
 async function load(){
   if(ALL)return;
   const r=await fetch("static/stores-cz.json");const d=await r.json();
-  ALL=d.s.map((a,i)=>({id:"osm"+i,chain:a[0],name:a[1],address:a[2],city:a[3],lat:a[4],lon:a[5],url:a[6],phone:a[7],local:false,is_local:false,kind:"grocery"}));
+  ALL=d.s.map((a,i)=>({id:"osm"+i,chain:a[0],name:a[1],address:a[2],city:a[3],lat:a[4],lon:a[5],url:a[6],phone:a[7],source:a[8]||(d.src==="OpenStreetMap contributors, ODbL"?"osm":"unknown"),local:false,is_local:false,kind:"grocery"}));
 }
 function build(){
   const t=L();box.replaceChildren();
@@ -32,7 +32,8 @@ function build(){
   const info=el("div","as-info");box.append(info);
   const list=el("div","directory-grid");list.id="asList";box.append(list);
   const more=el("button","directory-toggle","");more.type="button";box.append(more);
-  box.append(el("p","section-intro",t.src));
+  const sourceNote=el("p","section-intro",t.src);
+  const attribution=el("a","","© OpenStreetMap (ODbL)"); attribution.href="https://www.openstreetmap.org/copyright"; attribution.rel="noopener noreferrer"; attribution.target="_blank"; sourceNote.append(attribution); box.append(sourceNote);
   const upd=reset=>{
     if(reset)shown=20;
     box.dataset.city=ci.value;box.dataset.chain=ch.value;
@@ -45,6 +46,8 @@ function build(){
     list.replaceChildren();
     for(const s of r.slice(0,shown)){
       const card=window.kupiUI.makeStore(s);
+      const provenance=s.source==="osm"?t.osm:s.source==="official"?t.official:s.source==="official+osm-coordinates"?t.mixed:t.unknown;
+      card.querySelector(".store-meta").append(el("small","as-source",provenance));
       if(pos){const d=el("span","as-dist",s._d.toFixed(s._d<10?1:0)+" "+t.km);card.querySelector(".store-meta").prepend(d)}
       list.append(card)}
     more.hidden=r.length<=shown;more.textContent=t.more(r.length-shown);
