@@ -192,3 +192,20 @@ main { flex: 1; }
 .go-nav { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 8px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: #375541; font-size: 16px; font-weight: 720; text-decoration: none; }
 .go-ev { grid-column: 1 / -1; background: #1f3d2b; color: #fff; border-color: #1f3d2b; font-size: 17px; }
 .store-address { color: #3f4c42; }
+
+/* история, избранное, всплывающее окно */
+.quick-search.history{margin-top:8px}.hist-label{color:#d9e7c8;font-size:15px}
+.quick-search .hist-clear{border-style:dashed;opacity:.8}
+.result-card{position:relative}
+.fav-btn{position:absolute;top:8px;right:8px;z-index:2;border:0;background:#fff;font-size:28px;line-height:1;min-width:44px;min-height:44px;border-radius:50%;color:#b88a00;cursor:pointer}
+.favorites{margin:22px 0}.check-btn{background:var(--forest);color:#fff;border:0;border-radius:14px;padding:12px 18px;font-size:17px;font-weight:700;min-height:48px;cursor:pointer}
+.check-btn:disabled{opacity:.6}.fav-note{margin-top:10px}
+.fav-list{display:grid;gap:10px;margin-top:12px}.fav-item{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+.fav-top{display:flex;justify-content:space-between;gap:8px;font-size:17px}.fav-rm{border:0;background:none;font-size:20px;min-width:44px;min-height:44px;cursor:pointer;color:#777}
+.fav-sub{font-size:15px;color:var(--muted);margin:4px 0}.fav-res{font-size:16px;font-weight:700;margin:6px 0}
+.fav-good{color:#0b6b2e}.fav-same{color:var(--muted)}.fav-gone{color:#a33}
+.watch{display:flex;gap:10px;align-items:center;font-size:17px;margin-top:8px;min-height:44px}.watch input{width:24px;height:24px}
+.kupi-modal{position:fixed;inset:0;background:#0008;z-index:99;display:flex;align-items:center;justify-content:center;padding:16px}
+.kupi-box{background:#fff;border-radius:20px;padding:20px;max-width:440px;width:100%;max-height:85vh;overflow:auto;font-size:17px}
+.kupi-box h3{margin:0 0 12px;font-size:21px}.kupi-news{border-top:1px solid var(--line);padding:10px 0}.kupi-good{color:#0b6b2e;font-weight:700}
+.kupi-news a{font-size:20px;display:inline-block;min-height:32px}

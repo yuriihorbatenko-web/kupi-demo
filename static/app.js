@@ -311,6 +311,8 @@ function makeResult(record) {
   const chain=isChain(record);
   const status=fixture||stale?"unknown":(statusKeys.has(record.status)?record.status:"unknown");
   const card=element("article","result-card"+(fixture?" fixture":""));
+  if (record.id) card.dataset.obs=String(record.id);
+  card.dataset.q=str($("resultsTitle").textContent,120);
   const top=element("div","card-top");
   const left=element("div","card-store");
   left.append(monogram(store));
@@ -434,6 +436,7 @@ async function search(query) {
     if (id!==sequence) return;
     if (!data || !Array.isArray(data.results)) throw new Error("Invalid search");
     renderResults(data); setMessage("");
+    if (window.kupiOnSearch) window.kupiOnSearch(q,data);
     $("resultsTitle").focus({preventScroll:true});
     $("resultsTitle").scrollIntoView({block:"start",behavior:"instant"});
   } catch (error) {

@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="static/style.css">
   <script src="static/offline-api.js"></script>
   <script defer src="static/app.js"></script>
+  <script defer src="static/fav.js"></script>
 </head>
 <body>
   <a class="skip" href="#searchInput" data-i18n="skip">Перейти к поиску</a>
@@ -52,6 +53,7 @@
           </div>
         </form>
         <div class="quick-search" aria-label="Примеры" id="quickSearch"></div>
+        <div class="quick-search history" id="historyBox" hidden></div>
       </div>
       <svg class="hero-art" viewBox="0 0 210 210" fill="none" aria-hidden="true">
         <circle cx="135" cy="106" r="94" stroke="#d5ef87" stroke-opacity=".13"/>
@@ -67,6 +69,7 @@
       <div><strong data-i18n="noticeTitle">Наличие не проверяется в реальном времени</strong><p data-i18n="noticeText">Мы показываем датированные сведения и официальные ссылки. Перед поездкой уточните остаток в магазине.</p></div>
     </aside>
     <div id="statusMessage" class="status-message" role="status" aria-live="polite"></div>
+    <section class="favorites" id="favorites" aria-labelledby="favTitle"></section>
     <section class="results" aria-labelledby="resultsTitle" id="results" hidden>
       <div class="section-title">
         <div><p class="eyebrow section-eyebrow" data-i18n="resultsEyebrow">Результаты поиска</p><h2 id="resultsTitle" tabindex="-1"></h2></div>
