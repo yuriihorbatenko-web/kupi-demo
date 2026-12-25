@@ -2,6 +2,7 @@
 
 const copy = {
   ru: {
+    manualTitle:"Открыть у продавца — цена и наличие не проверены",manualIntro:"Это ссылки для самостоятельной проверки, не результаты поиска товара. Сайт магазина откроется только после нажатия.",manualOpen:"Перейти на сайт продавца",manualProduct:"Страница товара",manualCatalog:"Каталог",manualBranch:"Страница филиала",manualDelivery:"Сервис доставки",manualExact:"По вашему запросу",manualAlternative:"Ссылка для похожего товара",manualGeneral:"Общая ссылка, товар не подтверждён",manualPublic:"Проверяйте условия на сайте",manualMembership:"Для покупки требуется членство; проверьте условия доступа и цену с НДС",manualArea:"Уточните зону доставки по своему адресу",
     sourcesTitle:"Официальные каталоги и листовки",sourcesIntro:"Откройте сайт продавца. Это ссылки, не подтверждение цены или наличия в филиале.",
     skip:"Перейти к поиску",brand:"Купи рядом",pilot:"Локальный пилот",heroEyebrow:"Поиск продуктов и магазинов",
     heroTitle:"Что ищем сегодня?",heroText:"На русском, украинском или чешском. Сравните найденные предложения и уточните наличие.",
@@ -30,6 +31,7 @@ const copy = {
     details:"Сведения источника (оригинал)",askNote:"Продавец предлагает уточнить наличие. Остаток не проверен.",indicativeNote:"Ориентировочная отметка продавца, не гарантия наличия.",catalogNote:"Товар упомянут в каталоге, но остаток в магазине неизвестен.",chainNote:"Цена из общего предложения сети, не подтверждённая цена или наличие в филиале.",unknownNote:"Свежих сведений о наличии нет.",confirmedNote:"Это отметка источника на указанное время, не бронь.",outNote:"Это отметка источника на указанное время. Уточните перед поездкой.",historicalNote:"Данные не подтверждают сегодняшнее наличие или цену.",fixtureNote:"Тестовые данные; не используйте для покупки.",unknownDate:"Неизвестная дата",
   },
   uk: {
+    manualTitle:"Відкрити у продавця — ціну й наявність не перевірено",manualIntro:"Це посилання для самостійної перевірки, а не результати пошуку товару. Сайт магазину відкриється лише після натискання.",manualOpen:"Перейти на сайт продавця",manualProduct:"Сторінка товару",manualCatalog:"Каталог",manualBranch:"Сторінка філії",manualDelivery:"Сервіс доставки",manualExact:"За вашим запитом",manualAlternative:"Посилання для схожого товару",manualGeneral:"Загальне посилання, товар не підтверджено",manualPublic:"Перевірте умови на сайті",manualMembership:"Для покупки потрібне членство; перевірте умови доступу й ціну з ПДВ",manualArea:"Уточніть зону доставки за своєю адресою",
     sourcesTitle:"Офіційні каталоги та листівки",sourcesIntro:"Відкрийте сайт продавця. Це посилання, не підтвердження ціни або наявності у філії.",
     skip:"Перейти до пошуку",brand:"Купи поруч",pilot:"Локальний пілот",heroEyebrow:"Пошук продуктів і магазинів",
     heroTitle:"Що шукаємо сьогодні?",heroText:"Українською, російською або чеською. Порівняйте знайдені пропозиції та уточніть наявність.",
@@ -57,6 +59,7 @@ const copy = {
     details:"Відомості джерела (оригінал)",askNote:"Продавець пропонує уточнити наявність. Залишок не перевірено.",indicativeNote:"Орієнтовна позначка продавця, не гарантія наявності.",catalogNote:"Товар згадується в каталозі, але залишок у магазині невідомий.",chainNote:"Ціна із загальної пропозиції мережі, не підтверджена ціна чи наявність у філії.",unknownNote:"Свіжих відомостей про наявність немає.",confirmedNote:"Це позначка джерела на вказаний час, не резерв.",outNote:"Це позначка джерела на вказаний час. Уточніть перед поїздкою.",historicalNote:"Дані не підтверджують сьогоднішню наявність або ціну.",fixtureNote:"Тестові дані; не використовуйте для покупки.",unknownDate:"Невідома дата",
   },
   cs: {
+    manualTitle:"Otevřít u prodejce — cena ani dostupnost nebyly ověřeny",manualIntro:"Jde o odkazy k vlastnímu ověření, nikoliv výsledky vyhledávání zboží. Web prodejce se otevře až po kliknutí.",manualOpen:"Přejít na web prodejce",manualProduct:"Stránka zboží",manualCatalog:"Katalog",manualBranch:"Stránka prodejny",manualDelivery:"Doručovací služba",manualExact:"K vašemu dotazu",manualAlternative:"Odkaz na podobné zboží",manualGeneral:"Obecný odkaz, zboží nepotvrzeno",manualPublic:"Ověřte podmínky na webu",manualMembership:"Pro nákup je vyžadováno členství; ověřte podmínky přístupu a cenu s DPH",manualArea:"Ověřte oblast doručení pro svoji adresu",
     sourcesTitle:"Oficiální katalogy a letáky",sourcesIntro:"Otevřete web prodejce. Odkazy nepotvrzují cenu ani dostupnost v pobočce.",
     skip:"Přejít k vyhledávání",brand:"Nakup poblíž",pilot:"Místní pilot",heroEyebrow:"Vyhledávání zboží a obchodů",
     heroTitle:"Co dnes hledáme?",heroText:"Česky, ukrajinsky nebo rusky. Porovnejte nalezené nabídky a ověřte dostupnost.",
@@ -381,6 +384,58 @@ function addGroup(parent,key,records,desc) {
   for (const record of records) grid.append(makeResult(record));
   group.append(grid); parent.append(group);
 }
+// Only reviewed navigation targets returned by our backend. No retailer request is
+// made here; the user explicitly opens the official site in a new tab.
+const manualHosts = new Map([
+  ["Tesco",["itesco.cz","www.itesco.cz","nakup.itesco.cz","tesco.cz","www.tesco.cz"]],
+  ["Makro",["makro.cz","www.makro.cz","sortiment.makro.cz"]],["Rohlík",["rohlik.cz","www.rohlik.cz"]]
+]);
+const manualKinds = new Map([
+  ["product_link","manualProduct"],["catalog_link","manualCatalog"],["branch_link","manualBranch"],["delivery_link","manualDelivery"]
+]);
+const manualAccess = new Map([
+  ["public_navigation","manualPublic"],["membership","manualMembership"],["delivery_area","manualArea"]
+]);
+const manualMatches = new Map([
+  ["exact","manualExact"],["alternative","manualAlternative"],["general","manualGeneral"]
+]);
+function manualURL(record) {
+  const raw=record?.url, hosts=manualHosts.get(record?.chain);
+  if (!hosts || typeof raw!=="string" || !/^https:\/\/[a-z0-9.-]+(?:\/[^\s?#%\\]*)?$/.test(raw)) return null;
+  const safe=safeExternal(raw);
+  if (!safe) return null;
+  const url=new URL(safe);
+  return hosts.includes(url.hostname) && !url.search && !url.hash ? safe : null;
+}
+function renderManualChecks(data) {
+  const box=$("manualChecks"), list=$("manualCheckList");
+  list.replaceChildren(); box.hidden=true;
+  const recognized=(Array.isArray(data?.products)?data.products:[]).filter(p=>p?.match==="exact");
+  if (!recognized.length || !Array.isArray(data?.manual_checks) || str(data.query,120)!==str($("searchInput").value,120)) return;
+  const seen=new Set();
+  const productMatches=new Map(data.products.map(p=>[p?.id,p?.match]));
+  const rank={exact:0,alternative:1,general:2};
+  const records=[...data.manual_checks].sort((a,b)=>(rank[a?.match]??3)-(rank[b?.match]??3)||Number(a?.kind!=="product_link")-Number(b?.kind!=="product_link"));
+  for (const record of records) {
+    const url=manualURL(record), kind=manualKinds.get(record?.kind);
+    const access=manualAccess.get(record?.access_requirement), match=manualMatches.get(record?.match);
+    if (!url || !kind || !access || !match || seen.has(url)) continue;
+    if (!Array.isArray(record.matched_product_ids)) continue;
+    if (record.match==="general" ? record.matched_product_ids.length!==0 : !record.matched_product_ids.length || record.matched_product_ids.some(id=>productMatches.get(id)!==record.match)) continue;
+    const link=externalLink(url,tr("manualOpen"));
+    if (!link) continue;
+    seen.add(url);
+    const label=str(record.label,120);
+    link.setAttribute("aria-label",tr("manualOpen")+" — "+record.chain+" · "+tr(kind)+(label?" · "+label:""));
+    const card=element("article","manual-check");
+    card.append(element("strong","manual-check-chain",record.chain));
+    if (label) card.append(element("span","manual-check-label",label));
+    card.append(element("span","manual-check-scope",tr(kind)+" · "+tr(match)),
+      element("p","manual-check-access",tr(access)),link);
+    list.append(card);
+  }
+  box.hidden=!list.childElementCount;
+}
 function renderResults(data) {
   lastData=data; hasSearched=true;
   const source=Array.isArray(data?.results)?data.results.filter(r=>r&&typeof r==="object"):[];
@@ -410,6 +465,7 @@ function renderResults(data) {
   } else if (!exact.length) {
     local.prepend(element("div","empty",tr("noResultsWithAlternative")));
   }
+  renderManualChecks(data);
   const resultDirectory=Array.isArray(data?.directory)?data.directory:directory;
   renderDirectory(resultDirectory);
   if(Array.isArray(data?.links)) sourceLinks=data.links;
@@ -418,6 +474,10 @@ function renderResults(data) {
 async function search(query) {
   const q=str(query,120);
   if (!q) {
+    if (activeSearch) activeSearch.abort();
+    ++sequence; activeSearch=null; lastData=null;
+    $("results").hidden=true; $("results").removeAttribute("aria-busy");
+    renderManualChecks(null);
     setMessage("inputEmpty",true); $("searchInput").focus(); return;
   }
   if (activeSearch) activeSearch.abort();
@@ -425,6 +485,7 @@ async function search(query) {
   const id=++sequence;
   hasSearched=true; directoryExpanded=false; lastData=null;
   $("results").hidden=true;
+  renderManualChecks(null);
   setMessage("loading");
   $("results").setAttribute("aria-busy","true");
   try {
@@ -441,6 +502,7 @@ async function search(query) {
     $("resultsTitle").scrollIntoView({block:"start",behavior:"instant"});
   } catch (error) {
     if (error.name==="AbortError"||id!==sequence) return;
+    renderManualChecks(null); $("results").hidden=true; lastData=null;
     setMessage("error",true);
     renderDirectory(directory);
   } finally {
@@ -454,6 +516,11 @@ async function start() {
   setLanguage(lang);
   document.querySelectorAll("[data-lang]").forEach(btn=>btn.addEventListener("click",()=>setLanguage(btn.dataset.lang)));
   $("searchForm").addEventListener("submit",event=>{event.preventDefault();search($("searchInput").value);});
+  $("searchInput").addEventListener("input",()=>{
+    // Do not display an old query's links beside a new, unsubmitted query.
+    if (lastData && str(lastData.query,120)!==str($("searchInput").value,120)) renderManualChecks(null);
+    else if (lastData) renderManualChecks(lastData);
+  });
   $("directoryToggle").addEventListener("click",()=>{
     directoryExpanded=!directoryExpanded;
     renderDirectory(lastData&&Array.isArray(lastData.directory)?lastData.directory:directory);

@@ -50,19 +50,33 @@ function asResult(o,store,match,now){
 }
 function cmp(a,b){for(let i=0;i<a.length;i++){if(a[i]<b[i])return -1;if(a[i]>b[i])return 1;}return 0;}
 function key(r){return [r.match!=="exact"?1:0,r.store.local?0:1,r.evidence_scope==="directory"?1:0,r.stale?1:0,r.store.chain,r.id];}
+function manualChecks(D,matched){
+  if(!Object.keys(matched).length)return [];
+  const checks=[];
+  for(const check of D.manual_checks||[]){
+    const relevant=check.product_ids.filter(pid=>Object.hasOwn(matched,pid));
+    if(!check.product_ids.length)checks.push({...check,match:"general",matched_product_ids:[]});
+    else if(relevant.length){
+      const match=relevant.some(pid=>matched[pid]==="exact")?"exact":"alternative";
+      checks.push({...check,match,matched_product_ids:relevant.filter(pid=>matched[pid]===match)});
+    }
+  }
+  const rank={exact:0,alternative:1,general:2};
+  return checks.sort((a,b)=>cmp([rank[a.match],a.kind!=="product_link",a.chain,a.url],[rank[b.match],b.kind!=="product_link",b.chain,b.url]));
+}
 function search(q,D,now){
   const products=matchProducts(q,D.products),matched=Object.fromEntries(products.map(p=>[p.id,p.match]));
   const byId=Object.fromEntries(D.stores.map(s=>[s.id,s]));
   const results=D.observations.filter(o=>o.product_id in matched&&!o.fixture).map(o=>asResult(o,byId[o.store_id],matched[o.product_id],now));
   results.sort((a,b)=>cmp(key(a),key(b)));
-  return {query:q,normalized:normalized(q),products,results,directory:D.stores,notice:D.notice,live_enabled:false,checked_at:now.toISOString(),links:D.links};
+  return {query:q,normalized:normalized(q),products,results,directory:D.stores,manual_checks:manualChecks(D,matched),notice:D.notice,live_enabled:false,checked_at:now.toISOString(),links:D.links};
 }
 function json(obj,status){return new Response(JSON.stringify(obj),{status:status||200,headers:{"Content-Type":"application/json"}});}
 const origFetch=window.fetch.bind(window);
 window.__kupi={normalized,matchProducts,search,load};
 window.fetch=async function(input,init){
   const u=new URL(typeof input==="string"?input:input.url,location.href);
-  if(u.pathname.endsWith("/api/stores")){const D=await load();return json({stores:D.stores,links:D.links});}
+  if(u.pathname.endsWith("/api/stores")){const D=await load();return json({stores:D.stores,links:D.links,manual_checks:[...(D.manual_checks||[])].sort((a,b)=>cmp([a.url],[b.url]))});}
   if(u.pathname.endsWith("/api/search")){
     const q=u.searchParams.get("q")||"";
     if(q.length<1||q.length>120)return json({detail:"bad query"},422);

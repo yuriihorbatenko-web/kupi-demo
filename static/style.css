@@ -213,3 +213,16 @@ main { flex: 1; }
 .allstores{margin:26px 0}.as-filters{display:grid;gap:10px;margin:12px 0}
 .as-filters input,.as-filters select{font-size:17px;padding:12px;border:1px solid var(--line);border-radius:14px;min-height:48px;background:#fff;width:100%}
 .as-info{font-weight:700;margin:8px 0;color:var(--muted)}.as-dist{display:inline-block;font-weight:800;color:var(--forest);margin-bottom:2px}
+
+/* Manual seller navigation is not a product result or a stock/price claim. */
+.manual-checks { margin: 0 0 24px; padding: 16px; border: 1px dashed #9ba995; border-radius: 18px; background: #f0f3ea; }
+.manual-checks h3 { margin: 0 0 8px; color: var(--forest); font-size: 19px; line-height: 1.4; overflow-wrap: anywhere; }
+.manual-check-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); gap: 10px; }
+.manual-check { display: flex; flex-direction: column; min-width: 0; gap: 6px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: white; }
+.manual-check-chain { color: var(--forest); font-size: 18px; font-weight: 750; }
+.manual-check-label { font-size: 16px; font-weight: 680; color: var(--forest); overflow-wrap: anywhere; }
+.manual-check-scope, .manual-check-access { color: var(--muted); font-size: 15px; overflow-wrap: anywhere; }
+.manual-check-access { margin: 0; }
+.manual-check .text-link { margin-top: auto; min-height: 48px; font-size: 16px; justify-content: space-between; overflow-wrap: anywhere; }
+.manual-check .link-arrow { flex-shrink: 0; }
+@media (max-width: 500px) { .manual-checks { padding: 12px; } .manual-check { padding: 12px; } }
