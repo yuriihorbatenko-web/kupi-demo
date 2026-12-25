@@ -241,7 +241,7 @@ function goBlock(store) {
   const ev=element("button","go-nav go-ev","⚡ Navi EV"); ev.type="button";
   ev.addEventListener("click",()=>{
     const to=lat+","+lon+","+name;
-    const open=from=>{ location.href="https://evnavi.eu/?"+new URLSearchParams(from?{from,to}:{to}); };
+    const open=from=>{ location.href="https://evnavi.eu/?"+new URLSearchParams(Object.assign(from?{from,to}:{to},{lang})); };
     if (!navigator.geolocation) return open(null);
     ev.textContent=tr("goGps");
     navigator.geolocation.getCurrentPosition(p=>open(p.coords.latitude.toFixed(6)+","+p.coords.longitude.toFixed(6)+",📍"),()=>open(null),{timeout:8000,maximumAge:120000});
