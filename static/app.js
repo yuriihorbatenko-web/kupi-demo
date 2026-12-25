@@ -25,7 +25,7 @@ const copy = {
     storeCount:n=>n+" "+(n%10===1&&n%100!==11?"место":n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)?"места":"мест"),
     confirmed_branch:"Подтверждено продавцом",indicative_branch:"Ориентировочно",catalog_only:"Только в каталоге",ask_store:"По запросу",out_of_stock:"Сообщалось: нет",unknown:"Неизвестно",delivery_area_only:"Только зона доставки",
     unitUnknown:"единица не указана",price:"Цена из источника",oldPrice:"Историческая цена",demoPrice:"Пример цены",noPrice:"Цена не указана",fixture:"Учебный пример",stale:"Устаревшие сведения",observed:"Проверено",valid:"Период",dateUnknown:"Дата не указана",
-    source:"Источник",open:"Открыть магазин",call:"Позвонить",regionUnknown:"Местоположение не подтверждено",generic:"Не привязано к филиалу",
+    source:"Источник",go:"🚗 Поехали",goHint:"Открыть маршрут в навигаторе:",goGps:"Определяю, где вы…",open:"Открыть магазин",call:"Позвонить",regionUnknown:"Местоположение не подтверждено",generic:"Не привязано к филиалу",
     noResultsWithAlternative:"Точного совпадения нет. Показаны альтернативы отдельно.",promoLabel:"Общая акция · филиал не подтверждён",
     details:"Сведения источника (оригинал)",askNote:"Продавец предлагает уточнить наличие. Остаток не проверен.",indicativeNote:"Ориентировочная отметка продавца, не гарантия наличия.",catalogNote:"Товар упомянут в каталоге, но остаток в магазине неизвестен.",chainNote:"Цена из общего предложения сети, не подтверждённая цена или наличие в филиале.",unknownNote:"Свежих сведений о наличии нет.",confirmedNote:"Это отметка источника на указанное время, не бронь.",outNote:"Это отметка источника на указанное время. Уточните перед поездкой.",historicalNote:"Данные не подтверждают сегодняшнее наличие или цену.",fixtureNote:"Тестовые данные; не используйте для покупки.",unknownDate:"Неизвестная дата",
   },
@@ -52,7 +52,7 @@ const copy = {
     storeCount:n=>n+" "+(n%10===1&&n%100!==11?"місце":n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)?"місця":"місць"),
     confirmed_branch:"Підтверджено продавцем",indicative_branch:"Орієнтовно",catalog_only:"Лише в каталозі",ask_store:"За запитом",out_of_stock:"Повідомлялось: немає",unknown:"Невідомо",delivery_area_only:"Лише зона доставки",
     unitUnknown:"одиницю не вказано",price:"Ціна за джерелом",oldPrice:"Історична ціна",demoPrice:"Приклад ціни",noPrice:"Ціну не вказано",fixture:"Навчальний приклад",stale:"Застарілі відомості",observed:"Перевірено",valid:"Період",dateUnknown:"Дату не вказано",
-    source:"Джерело",open:"Відкрити магазин",call:"Зателефонувати",regionUnknown:"Розташування не підтверджено",generic:"Не прив'язано до філії",
+    source:"Джерело",go:"🚗 Поїхали",goHint:"Відкрити маршрут у навігаторі:",goGps:"Визначаю, де ви…",open:"Відкрити магазин",call:"Зателефонувати",regionUnknown:"Розташування не підтверджено",generic:"Не прив'язано до філії",
     noResultsWithAlternative:"Точного збігу немає. Альтернативи показано окремо.",promoLabel:"Загальна акція · філію не підтверджено",
     details:"Відомості джерела (оригінал)",askNote:"Продавець пропонує уточнити наявність. Залишок не перевірено.",indicativeNote:"Орієнтовна позначка продавця, не гарантія наявності.",catalogNote:"Товар згадується в каталозі, але залишок у магазині невідомий.",chainNote:"Ціна із загальної пропозиції мережі, не підтверджена ціна чи наявність у філії.",unknownNote:"Свіжих відомостей про наявність немає.",confirmedNote:"Це позначка джерела на вказаний час, не резерв.",outNote:"Це позначка джерела на вказаний час. Уточніть перед поїздкою.",historicalNote:"Дані не підтверджують сьогоднішню наявність або ціну.",fixtureNote:"Тестові дані; не використовуйте для покупки.",unknownDate:"Невідома дата",
   },
@@ -78,7 +78,7 @@ const copy = {
     count:n=>n+" "+(n===1?"záznam":n>=2&&n<=4?"záznamy":"záznamů"),storeCount:n=>n+" "+(n===1?"místo":n>=2&&n<=4?"místa":"míst"),
     confirmed_branch:"Potvrzeno prodejcem",indicative_branch:"Orientační dostupnost",catalog_only:"Pouze katalog",ask_store:"Na dotaz",out_of_stock:"Hlášeno nedostupné",unknown:"Neznámé",delivery_area_only:"Pouze oblast doručení",
     unitUnknown:"jednotka neuvedena",price:"Cena dle zdroje",oldPrice:"Historická cena",demoPrice:"Ukázková cena",noPrice:"Cena neuvedena",fixture:"Testovací příklad",stale:"Zastaralý údaj",observed:"Ověřeno",valid:"Období",dateUnknown:"Datum neuvedeno",
-    source:"Zdroj",open:"Otevřít obchod",call:"Zavolat",regionUnknown:"Neověřená poloha",generic:"Bez konkrétní pobočky",
+    source:"Zdroj",go:"🚗 Jedeme",goHint:"Otevřít trasu v navigaci:",goGps:"Zjišťuji polohu…",open:"Otevřít obchod",call:"Zavolat",regionUnknown:"Neověřená poloha",generic:"Bez konkrétní pobočky",
     noResultsWithAlternative:"Přesná shoda nenalezena. Alternativy jsou uvedeny zvlášť.",promoLabel:"Obecná akce · pobočka nepotvrzena",
     details:"Údaje zdroje (originál)",askNote:"Prodejce doporučuje ověřit dostupnost. Stav skladu nebyl potvrzen.",indicativeNote:"Orientační údaj prodejce, nikoliv záruka dostupnosti.",catalogNote:"Zboží je v katalogu, ale stav prodejny není známý.",chainNote:"Cena z obecné nabídky řetězce, nepotvrzená cena či dostupnost konkrétní pobočky.",unknownNote:"Aktuální údaj o dostupnosti chybí.",confirmedNote:"Údaj zdroje k uvedenému času, nikoliv rezervace.",outNote:"Údaj zdroje k uvedenému času. Ověřte před cestou.",historicalNote:"Údaj nepotvrzuje dnešní dostupnost ani cenu.",fixtureNote:"Testovací data; nepoužívejte k nákupu.",unknownDate:"Neznámé datum",
   }
@@ -216,15 +216,54 @@ function renderSources(links) {
   }
   box.hidden=!list.childElementCount;
 }
+function fullAddress(store) {
+  const a=str(store?.address,200), c=str(store?.city,100);
+  if (!a) return c;
+  return c&&!a.includes(c)?a+", "+c:a;
+}
+function hasPoint(store) { return Number.isFinite(store?.lat)&&Number.isFinite(store?.lon); }
+// Кнопка «Поехали»: раскрывает список навигаторов с маршрутом до магазина.
+function goBlock(store) {
+  if (!hasPoint(store)) return null;
+  const wrap=element("div","go-wrap");
+  const btn=element("button","go-button",tr("go"));
+  btn.type="button";
+  const panel=element("div","go-panel"); panel.hidden=true;
+  const lat=store.lat, lon=store.lon, name=storeTitle(store);
+  const navs=[
+    ["Google Maps","https://www.google.com/maps/dir/?api=1&destination="+lat+","+lon+"&travelmode=driving"],
+    ["Waze","https://waze.com/ul?ll="+lat+","+lon+"&navigate=yes"],
+    ["Mapy.com","https://mapy.com/fnc/v1/route?end="+lon+","+lat+"&routeType=car_fast_traffic&navigate=true"],
+    ["Apple Maps","https://maps.apple.com/?daddr="+lat+","+lon+"&dirflg=d"],
+  ];
+  panel.append(element("p","go-hint",tr("goHint")));
+  const list=element("div","go-list");
+  const ev=element("button","go-nav go-ev","⚡ Navi EV"); ev.type="button";
+  ev.addEventListener("click",()=>{
+    const to=lat+","+lon+","+name;
+    const open=from=>{ location.href="https://evnavi.eu/?"+new URLSearchParams(from?{from,to}:{to}); };
+    if (!navigator.geolocation) return open(null);
+    ev.textContent=tr("goGps");
+    navigator.geolocation.getCurrentPosition(p=>open(p.coords.latitude.toFixed(6)+","+p.coords.longitude.toFixed(6)+",📍"),()=>open(null),{timeout:8000,maximumAge:120000});
+  });
+  list.append(ev);
+  for (const [label,url] of navs) { const a=element("a","go-nav",label); a.href=url; a.target="_blank"; a.rel="noopener noreferrer"; list.append(a); }
+  panel.append(list);
+  btn.addEventListener("click",()=>{ panel.hidden=!panel.hidden; btn.setAttribute("aria-expanded",String(!panel.hidden)); });
+  btn.setAttribute("aria-expanded","false");
+  add(wrap,btn,panel);
+  return wrap;
+}
 function makeStore(store) {
   const card=element("article","store-card");
   card.append(monogram(store));
   const meta=element("div","store-meta");
   meta.append(element("h3","store-name",storeTitle(store)));
-  meta.append(element("span","store-address",str(store?.address,200)||str(store?.city,100)||tr("regionUnknown")));
+  meta.append(element("span","store-address",fullAddress(store)||tr("regionUnknown")));
   const actions=element("div","store-links");
   add(actions, externalLink(store?.url,tr("open")),phoneLink(store?.phone));
   if (actions.childElementCount) meta.append(actions);
+  add(meta,goBlock(store));
   card.append(meta);
   return card;
 }
@@ -277,7 +316,7 @@ function makeResult(record) {
   left.append(monogram(store));
   const sm=element("div","store-meta");
   sm.append(element("h3","store-name",storeTitle(store)));
-  sm.append(element("span","store-address",chain?tr("promoLabel"):(str(store.address,180)||tr("regionUnknown"))));
+  sm.append(element("span","store-address",chain?tr("promoLabel"):(fullAddress(store)||tr("regionUnknown"))));
   left.append(sm);
   top.append(left);
   const price=formatPrice(record.price);
@@ -328,6 +367,7 @@ function makeResult(record) {
   if (storeUrl&&storeUrl!==sourceUrl) add(actions,externalLink(storeUrl,tr("open")));
   add(actions,phoneLink(store.phone));
   if (actions.childElementCount) card.append(actions);
+  if (!chain) add(card,goBlock(store));
   return card;
 }
 function addGroup(parent,key,records,desc) {
